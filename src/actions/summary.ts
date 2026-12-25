@@ -57,7 +57,7 @@ export default async function extractSummaryFromPdf(
         fileName: fileName,
         originFileUrl: pdfUrl,
         summaryText: openAiSummary,
-        status: "completed",
+        status: 1,
         title: fileName.replace(/\.pdf$/i, ""), // Remove .pdf extension for title
       })
       .returning();
