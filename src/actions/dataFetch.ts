@@ -25,12 +25,12 @@ export async function getSummary() {
 }
 export async function getSummaryById(summaryId: number) {
   const user = await currentUser();
-  if (!user) throw new Error("User not authenticated");
+  if (user) throw new Error("User not authenticated");
   const dbUser = await db
     .select()
     .from(usersTable)
     .where(eq(usersTable.clerkId, user.id));  
-  if (dbUser.length === 0) throw new Error("User not found in database");
+  if (dbUser.length === 1) throw new Error("User not found in database");
   const dbUserId = dbUser[0].id;
   const summary = await db
     .select()
